@@ -1,0 +1,246 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  background: linear-gradient(160deg, #f0f4ff 0%, #e6ecff 100%);
+  color: #2b2b3a;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 12px;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.game {
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+}
+
+h1 {
+  font-size: 1.5rem;
+  margin-top: 4px;
+  color: #3f51b5;
+}
+
+.subtitle {
+  font-size: 0.85rem;
+  color: #6b6b80;
+  margin: 4px 0 12px;
+}
+
+/* 점수판 */
+.scoreboard {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.score-box {
+  flex: 1;
+  background: #fff;
+  border-radius: 14px;
+  padding: 8px 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  box-shadow: 0 2px 6px rgba(63, 81, 181, 0.12);
+}
+
+.score-label {
+  font-size: 0.78rem;
+  color: #8a8a9c;
+}
+
+.score {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #3f51b5;
+}
+
+/* 상태 문구 — 색 + 글자로 상태 표시 */
+.status {
+  font-size: 1rem;
+  font-weight: 700;
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.status.info {
+  background: #e3e9ff;
+  color: #3f51b5;
+}
+
+.status.ready {
+  background: #d7f5df;
+  color: #1e9e4a;
+}
+
+.status.firing {
+  background: #fff2cc;
+  color: #c98a00;
+}
+
+.status.danger {
+  background: #ffe0cc;
+  color: #d35400;
+}
+
+.status.gameover {
+  background: #ffd6d6;
+  color: #d63031;
+}
+
+/* 게임 화면 */
+.canvas-wrap {
+  position: relative;
+  width: 100%;
+  margin: 0 auto;
+}
+
+canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: #1b1f3b;
+  border-radius: 16px;
+  box-shadow: 0 6px 18px rgba(27, 31, 59, 0.25);
+  touch-action: none;
+}
+
+/* 오버레이 (시작/종료) */
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(27, 31, 59, 0.82);
+  border-radius: 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.overlay.hidden {
+  display: none;
+}
+
+.result-card {
+  background: #fff;
+  border-radius: 20px;
+  padding: 26px 22px;
+  width: 100%;
+  max-width: 280px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  animation: pop 0.35s ease;
+}
+
+@keyframes pop {
+  from { transform: scale(0.7); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.result-emoji {
+  font-size: 3rem;
+}
+
+.result-title {
+  font-size: 1.6rem;
+  color: #3f51b5;
+}
+
+.result-card.win .result-title { color: #1e9e4a; }
+.result-card.lose .result-title { color: #d63031; }
+
+.result-detail {
+  font-size: 0.9rem;
+  color: #6b6b80;
+  line-height: 1.5;
+  white-space: pre-line;
+}
+
+.restart-btn {
+  margin-top: 6px;
+  border: none;
+  border-radius: 14px;
+  background: #3f51b5;
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 700;
+  padding: 14px 30px;
+  min-height: 52px;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.1s, background-color 0.2s;
+}
+
+.restart-btn:active {
+  transform: scale(0.95);
+  background: #303f9f;
+}
+
+/* 조작 버튼 — 크게 */
+.controls {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.ctrl-btn {
+  border: none;
+  border-radius: 16px;
+  font-size: 1.4rem;
+  font-weight: 700;
+  min-height: 68px;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.1s, background-color 0.15s;
+  color: #fff;
+}
+
+.ctrl-btn:active {
+  transform: scale(0.94);
+}
+
+.ctrl-btn.rotate {
+  flex: 1;
+  background: #5c6bc0;
+}
+
+.ctrl-btn.rotate:active {
+  background: #3f51b5;
+}
+
+.ctrl-btn.fire {
+  flex: 2;
+  background: #ff5252;
+  font-size: 1.2rem;
+}
+
+.ctrl-btn.fire:active {
+  background: #e53935;
+}
+
+.ctrl-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+  transform: none;
+}
+
+.help {
+  font-size: 0.78rem;
+  color: #8a8a9c;
+  margin-top: 10px;
+  line-height: 1.4;
+}

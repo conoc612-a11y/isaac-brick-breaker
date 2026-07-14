@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Isaac의 게임월드 - 벽돌깨기</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="game">
+    <h1>🧱 Isaac의 게임월드 🧱</h1>
+    <p class="subtitle">벽돌깨기 — 화살표로 조준하고 발사!</p>
+
+    <!-- 점수판 -->
+    <section class="scoreboard">
+      <div class="score-box">
+        <span class="score-label">깬 벽돌</span>
+        <span class="score" id="score">0</span>
+      </div>
+      <div class="score-box">
+        <span class="score-label">발사 횟수</span>
+        <span class="score" id="shots">0</span>
+      </div>
+    </section>
+
+    <!-- 상태 문구 (색 + 글자로 함께 표시) -->
+    <p class="status info" id="status">게임 시작 버튼을 누르세요!</p>
+
+    <!-- 게임 화면 -->
+    <div class="canvas-wrap">
+      <canvas id="game" width="360" height="480"></canvas>
+
+      <!-- 시작 / 게임 종료 오버레이 -->
+      <div class="overlay" id="overlay">
+        <div class="result-card" id="result-card">
+          <span class="result-emoji" id="result-emoji">🧱</span>
+          <h2 class="result-title" id="result-title">벽돌깨기</h2>
+          <p class="result-detail" id="result-detail">푸른 공을 쏘아 붉은 벽돌을 깨요!
+벽돌이 아래 빨간 선까지 내려오면 게임 끝이에요.</p>
+          <button class="restart-btn" id="restart-btn">▶ 게임 시작</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 조작 버튼 (모바일에서 누르기 편한 큰 크기) -->
+    <section class="controls">
+      <button class="ctrl-btn rotate" id="left-btn" aria-label="왼쪽으로 조준">◀</button>
+      <button class="ctrl-btn fire" id="fire-btn" aria-label="발사">🚀 발사</button>
+      <button class="ctrl-btn rotate" id="right-btn" aria-label="오른쪽으로 조준">▶</button>
+    </section>
+
+    <p class="help">◀ ▶ 로 조준하고 🚀 로 발사! (PC는 방향키 + 스페이스바)</p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
